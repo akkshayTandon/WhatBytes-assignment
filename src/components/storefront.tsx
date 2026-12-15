@@ -20,7 +20,7 @@ function ProductCard({ product }: { product: Product }) {
   return (
     <article className="min-w-0">
       <Link href={`/product/${product.id}`} className="block">
-        <div className="relative mx-auto h-[120px] w-full overflow-hidden">
+        <div className="relative mx-auto h-30 w-full overflow-hidden">
           <Image src={product.image} alt={product.title} fill sizes="180px" className="object-contain" />
         </div>
         <h3 className="mt-2 text-[14px] font-bold leading-tight">{product.title}</h3>
@@ -63,8 +63,8 @@ export function Storefront() {
   };
 
   return (
-    <main className="mx-auto flex min-h-[650px] max-w-[800px] flex-col gap-6 px-5 pb-16 pt-5 md:flex-row md:gap-8">
-      <aside className="h-fit w-full shrink-0 rounded-lg bg-[#1d4f8d] p-4 text-white md:w-[170px]">
+    <main className="mx-auto flex min-h-162.5 max-w-200 flex-col gap-6 px-5 pb-16 pt-5 md:flex-row md:gap-8">
+      <aside className="h-fit w-full shrink-0 rounded-lg bg-[#1d4f8d] p-4 text-white md:w-42.5">
         <h2 className="text-[19px] font-bold">Filters</h2>
         <fieldset className="mt-5">
           <legend className="mb-2 text-sm font-semibold">Category</legend>

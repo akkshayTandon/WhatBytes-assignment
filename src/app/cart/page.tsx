@@ -10,7 +10,7 @@ export default function CartPage() {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
-    <main className="mx-auto min-h-[650px] max-w-[800px] px-5 py-10">
+    <main className="mx-auto min-h-162.5 max-w-200 px-5 py-10">
       <h1 className="mb-6 text-2xl font-bold">Your Cart</h1>
       {items.length === 0 ? (
         <div className="rounded-lg border border-slate-200 py-16 text-center">

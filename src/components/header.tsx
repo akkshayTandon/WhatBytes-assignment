@@ -23,8 +23,8 @@ export function Header() {
   };
 
   return (
-    <header className="h-[78px] bg-[#1d4f8d] text-white">
-      <div className="mx-auto flex h-full max-w-[800px] items-center justify-between px-5 max-md:gap-3">
+    <header className="h-19.5 bg-[#1d4f8d] text-white">
+      <div className="mx-auto flex h-full max-w-200 items-center justify-between px-5 max-md:gap-3">
         <Link href="/" className="text-[25px] font-bold">Logo</Link>
         <form onSubmit={submitSearch} className="relative ml-auto mr-6 max-md:mr-0">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/90" />
@@ -32,7 +32,7 @@ export function Header() {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search for products..."
-            className="h-11 w-[260px] rounded-md border border-white/25 bg-transparent pl-10 pr-3 text-sm outline-none placeholder:text-white/70"
+            className="h-11 w-65 rounded-md border border-white/25 bg-transparent pl-10 pr-3 text-sm outline-none placeholder:text-white/70"
           />
         </form>
         <Link href="/cart" className="flex h-11 items-center gap-2 rounded-md border border-white/20 px-4 text-sm font-semibold">

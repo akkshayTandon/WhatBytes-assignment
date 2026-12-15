@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>
-          <Suspense fallback={<header className="h-[78px] bg-[#1d4f8d]" />}>
+          <Suspense fallback={<header className="h-19.5 bg-[#1d4f8d]" />}>
             <Header />
           </Suspense>
           {children}

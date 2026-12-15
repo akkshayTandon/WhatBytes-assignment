@@ -12,12 +12,12 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
   const { addItem } = useCart();
 
   if (!product) {
-    return <main className="mx-auto min-h-[650px] max-w-[800px] px-5 py-16 text-center">Product not found.</main>;
+    return <main className="mx-auto min-h-162.5 max-w-200 px-5 py-16 text-center">Product not found.</main>;
   }
 
   return (
-    <main className="mx-auto grid min-h-[650px] max-w-[800px] gap-12 px-5 py-10 md:grid-cols-2">
-      <div className="relative h-[420px] rounded-lg bg-slate-50">
+    <main className="mx-auto grid min-h-162.5 max-w-200 gap-12 px-5 py-10 md:grid-cols-2">
+      <div className="relative h-105 rounded-lg bg-slate-50">
         <Image src={product.image} alt={product.title} fill priority sizes="400px" className="object-contain p-8" />
       </div>
       <div>

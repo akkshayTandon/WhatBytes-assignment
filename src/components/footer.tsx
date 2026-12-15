@@ -3,7 +3,7 @@ import { Camera, MessageCircle, Share2 } from "lucide-react";
 export function Footer() {
   return (
     <footer className="bg-[#1d4f8d] text-white">
-      <div className="mx-auto grid max-w-[800px] grid-cols-3 gap-8 px-10 py-7">
+      <div className="mx-auto grid max-w-200 grid-cols-3 gap-8 px-10 py-7">
         <div>
           <h3 className="mb-5 text-[15px] font-bold">Filters</h3>
           <div className="flex gap-4 text-xs text-white/75"><span>All</span><span>Electronics</span></div>
