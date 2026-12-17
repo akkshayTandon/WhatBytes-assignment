@@ -26,7 +26,7 @@ function ProductCard({ product }: { product: Product }) {
         <h3 className="mt-2 text-[14px] font-bold leading-tight">{product.title}</h3>
       </Link>
       <p className="mt-1 text-[13px] font-bold">${product.price}</p>
-      {product.id === 8 && <Stars rating={product.rating} />}
+      {<Stars rating={product.rating} />}
       <button
         onClick={() => addItem(product)}
         className="mt-2 rounded-md bg-[#1d4f8d] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#163e70]"
@@ -40,24 +40,42 @@ function ProductCard({ product }: { product: Product }) {
 export function Storefront() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const category = searchParams.get("category") ?? "All";
+  // const category = searchParams.get("category") ?? "All";
+  const rawCategory = searchParams.get("category");
+  const selectedCategories = rawCategory ? rawCategory.split(",") : [ ];
   const maxPrice = Number(searchParams.get("price") ?? 1000);
   const query = (searchParams.get("q") ?? "").toLowerCase();
 
   const filtered = useMemo(
     () =>
       products.filter((product) => {
-        const categoryMatch = category === "All" || product.category === category;
+        const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(product.category);
         const priceMatch = product.price <= maxPrice;
         const queryMatch = !query || product.title.toLowerCase().includes(query);
         return categoryMatch && priceMatch && queryMatch;
       }),
-    [category, maxPrice, query],
+    [selectedCategories, maxPrice, query],
   );
 
-  const updateFilter = (key: "category" | "price", value: string) => {
+  const toggleCategory = (category: string) => {
     const params = new URLSearchParams(searchParams.toString());
-    if (value === "All") params.delete(key);
+    if(category === "All") {
+      params.delete("category");
+    } else{
+      const next = selectedCategories.includes(category)
+      ? selectedCategories.filter((c) => c !== category)
+      : [...selectedCategories, category];
+
+    if (next.length === 0) params.delete("category");
+    else params.set("category", next.join(","));
+    }
+
+    router.replace(`/?${params.toString()}`);
+  };
+
+  const updateFilter = (key: "category" | "price" | "sort", value: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value === "All" || (key === "sort" && value === "name")) params.delete(key);
     else params.set(key, value);
     router.push(`/?${params.toString()}`);
   };
@@ -70,11 +88,13 @@ export function Storefront() {
           <legend className="mb-2 text-sm font-semibold">Category</legend>
           {["All", "Electronics", "Clothing", "Home"].map((item) => (
             <label key={item} className="mb-2 flex cursor-pointer items-center gap-2 text-xs">
+              {/* multiple categories can be selected, so we need to use checkboxes instead of radio buttons */}
               <input
-                type="radio"
+                type="checkbox"
                 name="category"
-                checked={category === item}
-                onChange={() => updateFilter("category", item)}
+                value={item}
+                checked={item === "All" ? selectedCategories.length === 0 : selectedCategories.includes(item)}
+                onChange={() => toggleCategory(item)}
                 className="accent-white"
               />
               {item}
@@ -98,7 +118,11 @@ export function Storefront() {
       <section className="min-w-0 flex-1">
         <h1 className="mb-5 text-[23px] font-bold text-[#10284e]">Product Listing</h1>
         {filtered.length === 0 ? (
-          <div className="mt-16 rounded-lg border border-slate-200 py-12 text-center text-slate-500">No products found.</div>
+          <div className="flex flex-col items-center justify-center mt-16 rounded-lg border border-slate-200 py-12 text-center text-slate-500">No products found. 
+          <button onClick={() => router.push("/")} className="mt-3 rounded-md bg-[#1d4f8d] px-4 py-1.5 text-xs font-bold text-white">
+            Reset Filters
+          </button>
+          </div>
         ) : (
           <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((product) => <ProductCard key={product.id} product={product} />)}

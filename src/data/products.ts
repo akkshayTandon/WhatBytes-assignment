@@ -15,7 +15,7 @@ export const products: Product[] = [
     price: 99,
     category: "Clothing",
     image: "https://images.unsplash.com/photo-1709258228137-19a8c193be39?q=80&w=811&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    rating: 4,
+    rating: 0,
     description: "Lightweight running shoes designed for comfort and everyday performance.",
   },
   {
@@ -24,7 +24,7 @@ export const products: Product[] = [
     price: 199,
     category: "Electronics",
     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=85",
-    rating: 5,
+    rating: 1,
     description: "Immersive wireless headphones with rich audio and a comfortable fit.",
   },
   {
@@ -42,7 +42,7 @@ export const products: Product[] = [
     price: 249,
     category: "Electronics",
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=85",
-    rating: 4,
+    rating: 3,
     description: "A modern smartwatch for activity tracking, notifications, and daily use.",
   },
   {
@@ -60,7 +60,7 @@ export const products: Product[] = [
     price: 499,
     category: "Electronics",
     image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=85",
-    rating: 5,
+    rating: 2,
     description: "Capture crisp photos and video with this versatile digital camera.",
   },
   {
@@ -69,7 +69,7 @@ export const products: Product[] = [
     price: 29,
     category: "Clothing",
     image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=85",
-    rating: 4,
+    rating: 0,
     description: "A soft, breathable everyday T-shirt with a classic relaxed fit.",
   },
   {
